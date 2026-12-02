@@ -1,190 +1,200 @@
 <!DOCTYPE html>
 <html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>岡竜之介</title>
+  <meta name="description" content="岡竜之介の紹介ページ。セオラゴ、監視しあう会、フリックとローマジ、Relative Pitch Adjuster ほか、作ったものの一覧。">
+  <meta property="og:title" content="岡竜之介">
+  <meta property="og:description" content="セオラゴ、監視しあう会、フリックとローマジ、Relative Pitch Adjuster ほか、岡竜之介が作ったもの。">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root {
+      --ink: #1f2430;
+      --sub: #5b6272;
+      --paper: #fbfaf7;
+      --card: #ffffff;
+      --line: #e6e2d8;
+      --accent: #2f6fdb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ink: #eceef3; --sub: #a7adba; --paper: #16181d; --card: #1f2229; --line: #30343d; --accent: #6c9cf0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
 
-    <head>
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-465060-11"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
+    header { display: flex; gap: 20px; align-items: center; padding: 48px 0 8px; }
+    header img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+    header h1 { margin: 0; font-size: clamp(26px, 6vw, 38px); }
+    header .en { color: var(--sub); font-size: 14px; letter-spacing: .08em; }
+    .lead { margin: 16px 0 0; }
+    .facts { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--sub); font-size: 14px; }
 
-            gtag('config', 'UA-465060-11');
-        </script>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="simple_style.css">
-        <title>岡竜之介ポートフォリオサイト</title>
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+    section { margin-top: 44px; }
+    section > h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+    h3.group { font-size: 15px; color: var(--sub); margin: 22px 0 10px; font-weight: normal; }
 
-        </style>
-    </head>
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .brands { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+    .card {
+      display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px; color: inherit; text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .card h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+    .card p { margin: 0; color: var(--sub); font-size: 14px; }
+    .brands .card { padding: 20px; border-left: 4px solid var(--accent); }
+    .brands .card h3 { font-size: 20px; }
+    .card .url { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--accent); word-break: break-all; }
 
-    <body>
-        <section id="about_section">
-            <h1>Oka Ryunoske</h1>
-            <div class="section_wrapper">
-                <div id="photo">
-                    <img src="assets/assets/profile_image.png">
-                </div>
-                <div id="name">
-                    岡竜之介
-                </div>
-                <div id="educational_background">
-                    東京大学工学部卒
-                </div>
-                <div id="skills">
-                    <h2>Skills</h2>
-                    <ul>
-                        <li>Flutter(Dart)</li>
-                        <li>Firebase</li>
-                        <li>Rust</li>
-                        <li>C++</li>
-                        <li>Haskell</li>
-                        <li>Angular(JavaScript/TypeScript)</li>
-                        <li>Django(Python)</li>
-                        <li>数学・物理・統計・英語etc...</li>
-                    </ul>
-                </div>
-                <div id="work_history">
-                    <h2>Work History</h2>
-                    <ul>
-                        <li>渋谷のITベンチャーにて広告運用・SEO(1年半)</li>
-                        <li>大手塾講師(5年目)</li>
-                    </ul>
-                </div>
-                <div id="qualifications">
-                    <h2>Qualifications</h2>
-                    <ul>
-                        <li>統計検定 準一級</li>
-                        <li>TOEIC R/W 770</li>
-                        <li><a href="https://atcoder.jp/users/agajo" target="_blank">AtCoder水色(Rust, C++)</a></li>
-                        <li>日商簿記 三級</li>
-                    </ul>
-                </div>
-                <div id="personality">
-                    <h2>Personality</h2>
-                    <ul>
-                        <li>自身のスキルアップに余念がない。</li>
-                        <li>多趣味。何かができるようになるのが楽しくてたまらない。</li>
-                        <li>MBTIはENTP。</li>
-                        <li>最近はバク転・バク宙ができるようになりました。</li>
-                        <li>圏論とブロックチェーン(Ethereum)を勉強中です。</li>
-                        <li>デザインも勉強中です。</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <section id="works_section">
-            <h1>Works</h1>
-            <div class="section_wrapper">
+    ul.plain { margin: 0; padding-left: 1.2em; }
+    ul.plain li { margin: 2px 0; }
+    .past { color: var(--sub); font-size: 14px; }
 
-                <div id="web_services">
-                    <h2>Web Services</h2>
-                    <ul>
-                        <li>
-                            <a href="https://flickromaji.oka-ryunoske.work/" target="_blank"
-                                rel="noopener noreferrer">フリックとローマジ(タイピング速度測定ゲーム)</a>
-                        </li>
-                        <li>
-                            <a href="https://math-formula-image.oka-ryunoske.work/ja.html" target="_blank"
-                                rel="noopener noreferrer">数式入りの短い文章をブラウザ上でパパっと画像化</a>
-                        </li>
-                        <li>
-                            <a href="https://sagyoba.oka-ryunoske.work/" target="_blank"
-                                rel="noopener noreferrer">みんなで作業場</a>
-                        </li>
-                        <li>
-                            <a href="https://anywhere-stopwatch.oka-ryunoske.work/" target="_blank"
-                                rel="noopener noreferrer">Anywhere&nbsp;Stopwatch</a>
-                        </li>
-                    </ul>
-                </div>
-                <div id="mobile_apps">
-                    <h2>Mobile Apps</h2>
-                    <ul>
-                        <li><a href="https://play.google.com/store/apps/details?id=oka_ryunoske.work.average_calculator.app&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E5%B9%B3%E5%9D%87%E7%82%B9%E8%A8%88%E7%AE%97%E6%A9%9F-%E5%85%88%E7%94%9F-%E8%AC%9B%E5%B8%AB%E7%94%A8/id1440775169"
-                                target="_blank">iOS</a> 平均計算機〜先生・講師用〜</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=work.okaryunoske.bezout_identity_challenge&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E3%83%99%E3%82%BA%E3%83%BC%E8%A8%88%E7%AE%97%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/id1531047598"
-                                target="_blank">iOS</a> ベズー計算トレーニング</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=work.oka_ryunoske.randomtimer&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E6%B0%97%E3%81%BE%E3%81%90%E3%82%8C%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id1455831717"
-                                target="_blank">iOS</a> 気まぐれタイマー</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=work.oka_ryunoske.karaoke_odai&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E7%B8%9B%E3%82%8A%E3%82%AB%E3%83%A9%E3%82%AA%E3%82%B1%E3%81%8A%E9%A1%8C%E3%83%9E%E3%82%B7%E3%83%BC%E3%83%B3-%E6%9D%A1%E4%BB%B6%E9%81%B8%E6%9B%B2%E3%81%A7%E7%9B%9B%E3%82%8A%E4%B8%8A%E3%81%8C%E3%82%8D%E3%81%86/id1462261220"
-                                target="_blank">iOS</a> 縛りカラオケお題マシーン</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=work.oka_ryunoske.password_calculator_flutter&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E8%A8%88%E7%AE%97%E6%A9%9F/id1492432603"
-                                target="_blank">iOS</a> パスワード計算機</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=work.oka_ryunoske.procrastinators_watch_mutually&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E7%9B%A3%E8%A6%96%E3%81%97%E5%90%88%E3%81%86%E4%BC%9A/id1507154418"
-                                target="_blank">iOS</a> 監視しあう会</li>
-                        <li><a href="https://play.google.com/store/apps/details?id=oka_ryunoske.work.flickromaji.app&hl=ja&gl=US"
-                                target="_blank">Android</a> <a
-                                href="https://apps.apple.com/jp/app/%E3%83%95%E3%83%AA%E3%83%83%E3%82%AF%E3%81%A8%E3%83%AD%E3%83%BC%E3%83%9E%E3%82%B8-%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%85%A5%E5%8A%9B%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E6%B8%AC%E5%AE%9A/id1441275882"
-                                target="_blank">iOS</a> フリックとローマジ</li>
-                    </ul>
-                </div>
-                <div id="Open Source Softwares">
-                    <h2>Open Source Softwares(Flutter Libraries)</h2>
-                    <ul>
-                        <li><a href="https://pub.dev/packages/screenshot_maker" target="_blank">screenshot_maker</a>
-                        </li>
-                        <li><a href="https://pub.dev/packages/admob_banner_stabilizer"
-                                target="_blank">admob_banner_stabilizer</a></li>
-                        <li><a href="https://pub.dev/packages/decorated_text" target="_blank">decorated_text</a></li>
-                    </ul>
-                </div>
-                <div id="articles">
-                    <h2>Articles</h2>
-                    <ul>
-                        <li><a href="https://qiita.com/agajo/items/7942743a0130f7a0f30b" target="_blank">RxJSの基礎中の基礎</a>
-                        </li>
-                        <li><a href="https://qiita.com/agajo/items/73ec7651747956439f7e"
-                                target="_blank">Promise・Observable・async/await で同じ事をやってみて違いを理解しよう</a></li>
-                        <li><a href="https://qiita.com/agajo/items/50d5d7497d28730de1d3"
-                                target="_blank">Flutterの状態管理いろいろ比較
-                                〜グローバル変数StateからBLoCパターンまで〜</a></li>
-                        <li><a href="https://qiita.com/agajo/items/93d75aafe87bdc7b2026"
-                                target="_blank">Flutterのcontextの「お気持ち」を理解する</a></li>
-                        <li><a href="https://qiita.com/agajo/items/41f518647605753a8c0a"
-                                target="_blank">パスワード管理ってみんなどうしてるの？？こうするといいと思うよ！</a></li>
-                        <li><a href="https://qiita.com/agajo/items/10beec201c3284294450"
-                                target="_blank">【個人開発】FlutterとFirebaseでサボり防止アプリを作った</a></li>
-                        <li><a href="https://qiita.com/agajo/items/4e0fa344dd6c1a36c937"
-                                target="_blank">FlutterのThemeに任せてMaterial Designを適用する</a></li>
-                    </ul>
-                </div>
-                <div id="movies">
-                    <h2>Movies</h2>
-                    <ul>
-                        <li><a href="https://www.youtube.com/channel/UCucOfFcRptENgTkPmW193HQ/videos"
-                                target="_blank">統計学動画シリーズ</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <section id="contact_section">
-            <h1>Contact</h1>
-            <div class="section_wrapper">
+    footer { margin: 56px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; }
+    footer .links { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/assets/profile_image.png" alt="岡竜之介">
+      <div>
+        <h1>岡竜之介</h1>
+        <div class="en">Oka Ryunoske</div>
+      </div>
+    </header>
+    <p class="lead">数学と物理を教えながら、勉強や毎日の作業がはかどるものを作っています。</p>
+    <ul class="facts">
+      <li>東京大学工学部卒</li>
+      <li>統計検定 準一級</li>
+      <li><a href="https://atcoder.jp/users/agajo">AtCoder 水色</a></li>
+    </ul>
 
-                <ul>
-                    <li>masanada@gmail.com</li>
-                    <li><a href="https://twitter.com/agajo" target="_blank">Twitter(メインアカウント)</a></li>
-                    <li><a href="https://twitter.com/agajo_tech" target="_blank">Twitter(アプリ開発関係アカウント)</a></li>
-                </ul>
-                メールよりツイッターの方が頻繁に確認しています
-            </div>
-        </section>
-    </body>
+    <section>
+      <h2>つくっているもの</h2>
+      <div class="grid brands">
+        <a class="card" href="https://theorago.com/">
+          <h3>セオラゴ</h3>
+          <p>数学・物理の得点力を上げる。失点のパターンをつぶして、取れる点を取りきる。</p>
+          <span class="url">theorago.com</span>
+        </a>
+        <!-- TODO: 監視しあう会のURL(別ドメイン)が決まったら a.card にして href を入れる -->
+        <div class="card">
+          <h3>監視しあう会</h3>
+          <p>先延ばし対策。みんなで見張りあって、やると決めたことに手をつける。</p>
+        </div>
+        <a class="card" href="https://flickromaji.oka-ryunoske.work/">
+          <h3>フリックとローマジ</h3>
+          <p>日本語入力のスピードを測るタイピングゲーム。</p>
+          <span class="url">flickromaji.oka-ryunoske.work</span>
+        </a>
+        <!-- TODO: Relative Pitch Adjuster のURLを入れる -->
+        <div class="card">
+          <h3>Relative Pitch Adjuster</h3>
+          <p>相対音感をきたえる。</p>
+        </div>
+      </div>
+    </section>
 
+    <section>
+      <h2>ほかに作ったもの</h2>
+
+      <h3 class="group">勉強</h3>
+      <div class="grid">
+        <a class="card" href="https://theorago.com/learning-games/math-physics-reflex">
+          <h3>数学・物理 反射神経ドリル</h3>
+          <p>公式や定数を、考える前に手が出るまで。</p>
+        </a>
+        <a class="card" href="https://theorago.com/learning-games/dimension-puzzle">
+          <h3>次元パズル：タイムアタック</h3>
+          <p>物理量を掛けたり割ったりして、目標の次元にたどり着く。</p>
+        </a>
+        <a class="card" href="https://theorago.com/learning-games/hex-binary-trainer">
+          <h3>16進数 ↔ 2進数 瞬間変換トレーナー</h3>
+          <p>4ビットを一目で読めるようになる。</p>
+        </a>
+        <a class="card" href="https://theorago.com/learning-games/hex-arithmetic-trainer">
+          <h3>16進数 足し算・かけ算ドリル</h3>
+          <p>16進数の九九を体に入れる。</p>
+        </a>
+        <!-- TODO: URL -->
+        <div class="card">
+          <h3>Simple Memorizer</h3>
+          <p>シンプルな暗記ツール。</p>
+        </div>
+        <a class="card" href="https://math-formula-image.oka-ryunoske.work/ja.html">
+          <h3>数式画像化</h3>
+          <p>数式入りの短い文章を、ブラウザでパパっと画像にする。</p>
+        </a>
+      </div>
+
+      <h3 class="group">道具</h3>
+      <div class="grid">
+        <a class="card" href="https://anywhere-stopwatch.oka-ryunoske.work/">
+          <h3>Anywhere Stopwatch</h3>
+          <p>ブラウザでどこでも使えるストップウォッチ。</p>
+        </a>
+        <!-- TODO: URL -->
+        <div class="card">
+          <h3>配信用ストップウォッチ</h3>
+          <p>配信画面に載せて使うストップウォッチ。</p>
+        </div>
+        <!-- TODO: URL -->
+        <div class="card">
+          <h3>気まぐれタイマー</h3>
+          <p>いつ鳴るかわからないタイマー。</p>
+        </div>
+      </div>
+
+      <h3 class="group">遊び</h3>
+      <div class="grid">
+        <!-- TODO: URL -->
+        <div class="card">
+          <h3>止まれないすごろく</h3>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>書いたもの・公開したライブラリ</h2>
+      <ul class="plain">
+        <li><a href="https://www.youtube.com/channel/UCucOfFcRptENgTkPmW193HQ/videos">統計学動画シリーズ（YouTube）</a></li>
+        <li><a href="https://qiita.com/agajo/items/50d5d7497d28730de1d3">Flutterの状態管理いろいろ比較 〜グローバル変数StateからBLoCパターンまで〜</a></li>
+        <li><a href="https://qiita.com/agajo/items/93d75aafe87bdc7b2026">Flutterのcontextの「お気持ち」を理解する</a></li>
+        <li><a href="https://qiita.com/agajo/items/73ec7651747956439f7e">Promise・Observable・async/await で同じ事をやってみて違いを理解しよう</a></li>
+        <li><a href="https://qiita.com/agajo/items/7942743a0130f7a0f30b">RxJSの基礎中の基礎</a></li>
+        <li><a href="https://qiita.com/agajo/items">Qiitaの記事一覧</a></li>
+        <li>Flutterライブラリ：
+          <a href="https://pub.dev/packages/screenshot_maker">screenshot_maker</a>、
+          <a href="https://pub.dev/packages/admob_banner_stabilizer">admob_banner_stabilizer</a>、
+          <a href="https://pub.dev/packages/decorated_text">decorated_text</a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>過去に作ったアプリ</h2>
+      <p class="past">平均計算機〜先生・講師用〜、ベズー計算トレーニング、パスワード計算機、縛りカラオケお題マシーン ほか（iPhone・Android。いまは配信を終了しています）</p>
+    </section>
+
+    <footer>
+      <div class="links">
+        <a href="https://twitter.com/agajo">X (@agajo)</a>
+        <a href="https://github.com/agajo">GitHub</a>
+        <span>masanada@gmail.com</span>
+      </div>
+      <p>© 岡竜之介</p>
+    </footer>
+  </div>
+</body>
 </html>
