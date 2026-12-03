@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気まぐれタイマー</title>
+  <meta name="description" content="最短と最長の時間を決めてスタートすると、その間のどこかで気まぐれに鳴るタイマー。">
+  <meta property="og:title" content="気まぐれタイマー">
+  <meta property="og:description" content="いつ鳴るかはお楽しみ。最短〜最長の間のランダムな時刻に鳴るタイマー。">
+  <link rel="icon" href="../favicon.png">
+  <style>
+    :root {
+      --ink: #1f2430; --sub: #5b6272; --paper: #fbfaf7; --card: #ffffff;
+      --line: #e6e2d8; --accent: #2f6fdb; --ring: #e0573b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ink: #eceef3; --sub: #a7adba; --paper: #16181d; --card: #1f2229;
+        --line: #30343d; --accent: #6c9cf0; --ring: #f0785e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.7;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { margin: 0; font-size: 28px; }
+    .lead { margin: 4px 0 24px; color: var(--sub); font-size: 15px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .range { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .row label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px; }
+    .time { display: flex; align-items: center; gap: 6px; font-size: 18px; }
+    .time input {
+      width: 5em; font: inherit; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-align: right;
+    }
+    .opt { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+    .opt label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .err { color: var(--ring); font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+
+    .face { text-align: center; padding: 28px 0 8px; }
+    .elapsed { font-size: clamp(44px, 16vw, 72px); font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1.1; }
+    .status { color: var(--sub); margin-top: 6px; min-height: 1.7em; }
+    .remain { font-size: 14px; color: var(--sub); min-height: 1.5em; }
+
+    .buttons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    button {
+      font: inherit; font-size: 17px; padding: 12px 28px; border-radius: 999px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; min-width: 140px;
+    }
+    button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    button:disabled { opacity: .4; cursor: default; }
+
+    body.ringing { animation: flash 0.8s steps(2) infinite; }
+    body.ringing .elapsed { color: var(--ring); }
+    @keyframes flash { 50% { background: color-mix(in srgb, var(--ring) 18%, var(--paper)); } }
+    @media (prefers-reduced-motion: reduce) { body.ringing { animation: none; background: color-mix(in srgb, var(--ring) 14%, var(--paper)); } }
+
+    .log { margin-top: 20px; font-size: 14px; color: var(--sub); }
+    .log ol { margin: 4px 0 0; padding-left: 1.4em; }
+    footer { margin-top: 32px; font-size: 13px; color: var(--sub); }
+    footer a { color: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>気まぐれタイマー</h1>
+    <p class="lead">最短と最長を決めてスタート。その間のどこかで、気まぐれに鳴ります。</p>
+
+    <div class="card">
+      <div id="setup">
+        <div class="range">
+          <div class="row">
+            <label>最短</label>
+            <div class="time">
+              <input id="minM" type="number" inputmode="numeric" min="0" max="999" value="3"> 分
+              <input id="minS" type="number" inputmode="numeric" min="0" max="59" value="0"> 秒
+            </div>
+          </div>
+          <div class="row">
+            <label>最長</label>
+            <div class="time">
+              <input id="maxM" type="number" inputmode="numeric" min="0" max="999" value="10"> 分
+              <input id="maxS" type="number" inputmode="numeric" min="0" max="59" value="0"> 秒
+            </div>
+          </div>
+        </div>
+        <div class="opt">
+          <label><input id="repeat" type="checkbox"> 止めたら、すぐ次の気まぐれを始める</label>
+          <label><input id="reveal" type="checkbox"> 残り時間を表示する(ネタバレ)</label>
+        </div>
+        <p class="err" id="err"></p>
+      </div>
+
+      <div class="face">
+        <div class="elapsed" id="elapsed">0:00</div>
+        <div class="status" id="status">スタートを押してください</div>
+        <div class="remain" id="remain"></div>
+      </div>
+
+      <div class="buttons">
+        <button id="start">スタート</button>
+        <button id="stop" hidden>止める</button>
+        <button id="cancel" class="secondary" hidden>やめる</button>
+      </div>
+    </div>
+
+    <div class="log" id="logBox" hidden>
+      これまでに鳴った時間
+      <ol id="log"></ol>
+    </div>
+
+    <footer>
+      画面を開いたままお使いください。タブを閉じたりスマホがスリープすると鳴らないことがあります。<br>
+      <a href="../">岡竜之介のページへ</a>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const els = {
+      minM: $("minM"), minS: $("minS"), maxM: $("maxM"), maxS: $("maxS"),
+      repeat: $("repeat"), reveal: $("reveal"), err: $("err"), setup: $("setup"),
+      elapsed: $("elapsed"), status: $("status"), remain: $("remain"),
+      start: $("start"), stop: $("stop"), cancel: $("cancel"), log: $("log"), logBox: $("logBox"),
+    };
+    const KEY = "kimagure-timer-settings";
+
+    // ---- settings ----
+    function loadSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (!s) return;
+        for (const k of ["minM", "minS", "maxM", "maxS"]) if (s[k] != null) els[k].value = s[k];
+        els.repeat.checked = !!s.repeat;
+        els.reveal.checked = !!s.reveal;
+      } catch (e) {}
+    }
+    function saveSettings() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          minM: els.minM.value, minS: els.minS.value, maxM: els.maxM.value, maxS: els.maxS.value,
+          repeat: els.repeat.checked, reveal: els.reveal.checked,
+        }));
+      } catch (e) {}
+    }
+    const secOf = (m, s) => (parseInt(m.value, 10) || 0) * 60 + (parseInt(s.value, 10) || 0);
+    function fmt(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      const ss = String(s).padStart(2, "0");
+      return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+    }
+
+    // ---- sound ----
+    let audio = null, beepTimer = null;
+    function ensureAudio() {
+      if (!audio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audio = new AC();
+      }
+      if (audio && audio.state === "suspended") audio.resume();
+    }
+    function beepOnce() {
+      if (!audio) return;
+      const t = audio.currentTime;
+      [0, 0.18, 0.36].forEach((d) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = "sine"; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t + d);
+        g.gain.exponentialRampToValueAtTime(0.35, t + d + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.14);
+        o.connect(g).connect(audio.destination);
+        o.start(t + d); o.stop(t + d + 0.16);
+      });
+    }
+
+    // ---- state ----
+    let state = "idle"; // idle | running | ringing
+    let startAt = 0, targetSec = 0, tick = null, ringAt = 0;
+
+    function setState(s) {
+      state = s;
+      document.body.classList.toggle("ringing", s === "ringing");
+      els.setup.hidden = s !== "idle";
+      els.start.hidden = s !== "idle";
+      els.stop.hidden = s !== "ringing";
+      els.cancel.hidden = s !== "running";
+    }
+
+    function begin() {
+      const min = secOf(els.minM, els.minS), max = secOf(els.maxM, els.maxS);
+      if (max <= 0) { els.err.textContent = "最長を1秒以上にしてください。"; return; }
+      if (min > max) { els.err.textContent = "最短が最長より長くなっています。"; return; }
+      els.err.textContent = "";
+      saveSettings();
+      ensureAudio();
+      targetSec = min + Math.random() * (max - min);
+      startAt = performance.now();
+      setState("running");
+      els.status.textContent = `${fmt(min)} 〜 ${fmt(max)} のどこかで鳴ります`;
+      clearInterval(tick);
+      tick = setInterval(update, 200);
+      update();
+    }
+
+    function update() {
+      const el = (performance.now() - startAt) / 1000;
+      if (state === "running") {
+        els.elapsed.textContent = fmt(el);
+        els.remain.textContent = els.reveal.checked ? `あと ${fmt(Math.ceil(targetSec - el))}` : "";
+        if (el >= targetSec) ring();
+      } else if (state === "ringing") {
+        els.elapsed.textContent = fmt(targetSec);
+      }
+    }
+
+    function ring() {
+      setState("ringing");
+      ringAt = performance.now();
+      els.status.textContent = "鳴りました!";
+      els.remain.textContent = "";
+      const li = document.createElement("li");
+      li.textContent = fmt(targetSec);
+      els.log.appendChild(li);
+      els.logBox.hidden = false;
+      beepOnce();
+      clearInterval(beepTimer);
+      beepTimer = setInterval(() => {
+        beepOnce();
+        if (performance.now() - ringAt > 60000) stopRing(); // 1分鳴らしたら自動で止める
+      }, 1000);
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+      if (document.hidden) document.title = "🔔 鳴りました - 気まぐれタイマー";
+    }
+
+    function stopRing() {
+      clearInterval(beepTimer);
+      document.title = "気まぐれタイマー";
+      if (els.repeat.checked) { begin(); return; }
+      clearInterval(tick);
+      setState("idle");
+      els.status.textContent = `${fmt(targetSec)} で鳴りました`;
+    }
+
+    function cancel() {
+      clearInterval(tick);
+      setState("idle");
+      els.elapsed.textContent = "0:00";
+      els.remain.textContent = "";
+      els.status.textContent = "やめました";
+    }
+
+    els.start.addEventListener("click", begin);
+    els.stop.addEventListener("click", stopRing);
+    els.cancel.addEventListener("click", cancel);
+    els.reveal.addEventListener("change", () => { saveSettings(); update(); });
+    els.repeat.addEventListener("change", saveSettings);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && state !== "ringing") document.title = "気まぐれタイマー"; });
+
+    loadSettings();
+  </script>
+</body>
+</html>
