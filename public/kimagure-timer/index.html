@@ -179,7 +179,7 @@
 
     // ---- state ----
     let state = "idle"; // idle | running | ringing
-    let startAt = 0, targetSec = 0, tick = null, ringAt = 0;
+    let startAt = 0, targetSec = 0, tick = null, ringAt = 0, rangSec = 0;
 
     function setState(s) {
       state = s;
@@ -213,17 +213,19 @@
         els.remain.textContent = els.reveal.checked ? `あと ${fmt(Math.ceil(targetSec - el))}` : "";
         if (el >= targetSec) ring();
       } else if (state === "ringing") {
-        els.elapsed.textContent = fmt(targetSec);
+        els.elapsed.textContent = fmt(rangSec);
       }
     }
 
     function ring() {
-      setState("ringing");
       ringAt = performance.now();
+      // ブラウザの処理が遅れて予定より遅く鳴ることがあるので、実際に鳴った経過時間を使う
+      rangSec = (ringAt - startAt) / 1000;
+      setState("ringing");
       els.status.textContent = "鳴りました!";
       els.remain.textContent = "";
       const li = document.createElement("li");
-      li.textContent = fmt(targetSec);
+      li.textContent = fmt(rangSec);
       els.log.appendChild(li);
       els.logBox.hidden = false;
       beepOnce();
@@ -242,7 +244,7 @@
       if (els.repeat.checked) { begin(); return; }
       clearInterval(tick);
       setState("idle");
-      els.status.textContent = `${fmt(targetSec)} で鳴りました`;
+      els.status.textContent = `${fmt(rangSec)} で鳴りました`;
     }
 
     function cancel() {
